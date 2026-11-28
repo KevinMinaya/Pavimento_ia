@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pavimento IA - Taller</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Taller con visión artificial</p>
+        <h1>Pavimento IA</h1>
+      </div>
+      <div class="status-pill" id="modelStatus">
+        <span class="status-dot"></span>
+        Modelo sin conectar
+      </div>
+    </header>
+
+    <nav class="session-tabs" aria-label="Sesiones del taller">
+      <button class="tab active" data-tab="sesion1">1. Observar</button>
+      <button class="tab" data-tab="sesion2">2. Entrenar y comprobar</button>
+      <button class="tab" data-tab="sesion3">3. Demostrar en la web</button>
+    </nav>
+
+    <section class="panel active" id="sesion1">
+      <div class="session-heading">
+        <div>
+          <span class="session-number">Sesión 1</span>
+          <h2>Observemos una losa</h2>
+        </div>
+      </div>
+      <div class="observe-grid">
+        <div class="observation-card">
+          <img src="assets/losa-example.svg" alt="Ejemplo de losa con una grieta">
+        </div>
+        <div class="prompt-card">
+          <p class="prompt-label">Pregunta para el grupo</p>
+          <blockquote>¿Qué daño observan y qué parte de la imagen les permite reconocerlo?</blockquote>
+          <div class="damage-options">
+            <span>Grieta transversal</span>
+            <span>Rotura de esquina</span>
+            <span>Despostillamiento de junta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="sesion2">
+      <div class="session-heading">
+        <div>
+          <span class="session-number">Sesión 2</span>
+          <h2>Entrenar el modelo y comprobar si aprendió</h2>
+        </div>
+      </div>
+
+      <div class="training-layout">
+        <article class="info-card">
+          <h3>Preparación de ejemplos</h3>
+          <ol class="steps">
+            <li>Revise las fotografías tomadas con el dron.</li>
+            <li>Si una imagen muestra varios daños, recorte solo un daño.</li>
+            <li>Conserve la foto completa y guarde el recorte en su categoría.</li>
+          </ol>
+          <div class="class-list" id="classList">
+            <div><span class="class-color transverse"></span>Grieta transversal</div>
+            <div><span class="class-color corner"></span>Rotura de esquina</div>
+            <div><span class="class-color joint"></span>Despostillamiento de junta</div>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <h3>Prueba sin contaminación</h3>
+          <p>Reserve todas las fotografías de la losa 07 antes de entrenar.</p>
+          <div class="test-example">
+            <strong>Conjunto de prueba</strong>
+            <span>Todas las fotos de la losa 07</span>
+          </div>
+          <p class="reflection"><strong>Pregunta:</strong> ¿Por qué reservamos todas las fotos de la losa 07?</p>
+          <p>Queremos medir cómo responde el modelo ante una losa nueva y evitar que tomas similares de la misma losa aparezcan tanto en el entrenamiento como en la prueba.</p>
+        </article>
+      </div>
+
+      <article class="tm-card">
+        <h3>Conectar el modelo de Teachable Machine</h3>
+        <p>Exporte un modelo de clasificación de imágenes y pegue aquí su enlace compartido.</p>
+        <div class="model-form">
+          <label for="modelUrl">URL del modelo</label>
+          <input id="modelUrl" type="url" placeholder="https://teachablemachine.withgoogle.com/models/.../">
+          <button class="primary-button" id="loadModelButton">Conectar modelo</button>
+        </div>
+        <p class="model-hint" id="modelHint">El enlace debe terminar en una carpeta que contenga <code>model.json</code>, <code>metadata.json</code> y <code>weights.bin</code>.</p>
+      </article>
+    </section>
+
+    <section class="panel" id="sesion3">
+      <div class="session-heading">
+        <div>
+          <span class="session-number">Sesión 3</span>
+          <h2>Utilizar el modelo en la web</h2>
+        </div>
+      </div>
+
+      <div class="demo-layout">
+        <article class="upload-card">
+          <div class="upload-area" id="uploadArea">
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <img id="previewImage" alt="Vista previa del recorte" hidden>
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <div class="upload-icon">+</div>
+              <strong>Cargar recorte de losa</strong>
+              <span>PNG, JPG o WEBP</span>
+            </div>
+          </div>
+          <button class="primary-button full-width" id="predictButton" disabled>Predecir</button>
+        </article>
+
+        <article class="prediction-card">
+          <h3>Resultado de la revisión</h3>
+          <div class="prediction-empty" id="predictionEmpty">
+            Cargue una imagen y realice una predicción.
+          </div>
+          <div id="predictionResults" hidden>
+            <p class="suggestion-label">Sugerencia del modelo</p>
+            <div class="main-prediction">
+              <span id="topPrediction">-</span>
+              <strong id="topConfidence">0%</strong>
+            </div>
+            <div class="probability-list" id="probabilityList"></div>
+          </div>
+        </article>
+      </div>
+
+      <article class="registry-card">
+        <div class="registry-heading">
+          <div>
+            <p class="prompt-label">Inventario revisado</p>
+            <h3>Registrar hallazgo</h3>
+          </div>
+          <span class="finding-count"><strong id="findingCount">0</strong> hallazgos</span>
+        </div>
+
+        <form id="findingForm">
+          <div class="form-grid">
+            <label>Jirón
+              <input id="jirong" name="jiron" required placeholder="Ej. Manco Cápac">
+            </label>
+            <label>Tramo
+              <input id="tramo" name="tramo" required placeholder="Ej. 03">
+            </label>
+            <label>Losa
+              <input id="losa" name="losa" required placeholder="Ej. 07">
+            </label>
+            <label>Código
+              <input id="codigo" name="codigo" required placeholder="Ej. L07-001">
+            </label>
+            <label>Clase revisada
+              <select id="reviewedClass" name="clase" required>
+                <option value="">Seleccione una clase</option>
+                <option>Grieta transversal</option>
+                <option>Rotura de esquina</option>
+                <option>Despostillamiento de junta</option>
+              </select>
+            </label>
+            <label>Descripción
+              <input id="description" name="descripcion" required placeholder="Describa el daño observado">
+            </label>
+          </div>
+          <button class="primary-button" type="submit">Confirmar y registrar</button>
+        </form>
+
+        <div class="inventory-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Losa</th>
+                <th>Patología</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryBody">
+              <tr class="empty-row"><td colspan="4">Aún no hay hallazgos registrados.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <rect width="900" height="520" fill="#bdc5cc"/>
+  <g stroke="#9da7af" stroke-width="5">
+    <rect x="20" y="20" width="860" height="480" rx="8" fill="#ccd2d6"/>
+    <line x1="450" y1="20" x2="450" y2="500"/>
+  </g>
+  <path d="M450 20 C420 125 490 190 458 290 C430 380 468 430 448 500"
+        fill="none" stroke="#5f666b" stroke-width="16" stroke-linecap="round"/>
+  <path d="M450 20 C420 125 490 190 458 290 C430 380 468 430 448 500"
+        fill="none" stroke="#8b9296" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#abb4ba">
+    <circle cx="175" cy="105" r="5"/><circle cx="220" cy="410" r="4"/>
+    <circle cx="690" cy="130" r="6"/><circle cx="725" cy="390" r="5"/>
+  </g>
+</svg>
